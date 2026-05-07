@@ -1,0 +1,215 @@
+//-- Variables ---------------
+$brown-dark: #4a3728;
+$brown-mid: #7a5c48;
+$brown-light: #a07850;
+$cream: #f5ede3;
+$text-dark: #2e1e10;
+$success: #6b8e4e;
+$warning: #c9a04a;
+$danger: #a85450;
+
+//-- Reset ---------------
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $cream;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 16px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+//-- Card ---------------
+.card {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba($brown-dark, 0.25);
+
+    &__header {
+        background-color: $brown-dark;
+        padding: 14px 20px;
+        text-align: center;
+    }
+
+    &__title {
+        color: #fff;
+        font-size: 1.3rem;
+        letter-spacing: 0.03em;
+    }
+
+    &__image {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+    }
+
+    &__body {
+        background-color: $brown-mid;
+        padding: 24px 20px 28px;
+    }
+
+    &__progress {
+        color: rgba(#fff, 0.7);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+    }
+
+    &__scenario {
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    &__question {
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    &__choices {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+//-- Buttons ---------------
+.btn {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &--primary {
+        background-color: $brown-dark;
+        color: #fff;
+    }
+
+    &--secondary {
+        background-color: $brown-dark;
+        color: #fff;
+        cursor: default;
+
+        &:hover {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    &--restart {
+        background-color: $brown-light;
+        color: #fff;
+        margin-top: 16px;
+    }
+}
+
+//-- Endings ---------------
+.ending {
+    &--good {
+        border-left: 4px solid $success;
+        padding-left: 12px;
+    }
+
+    &--medium {
+        border-left: 4px solid $warning;
+        padding-left: 12px;
+    }
+
+    &--bad {
+        border-left: 4px solid $danger;
+        padding-left: 12px;
+    }
+}
+
+//-- Responsive design ---------------
+
+// Små mobiler
+@media (max-width: 480px) {
+    .card {
+        &__title {
+            font-size: 1.1rem;
+        }
+
+        &__image {
+            height: 150px;
+        }
+
+        &__body {
+            padding: 18px 16px 22px;
+        }
+    }
+
+    .btn {
+        font-size: 0.95rem;
+        padding: 14px 16px;
+    }
+}
+
+// Tablet og opefter
+@media (min-width: 768px) {
+    .card {
+        max-width: 560px;
+
+        &__image {
+            height: 240px;
+        }
+
+        &__title {
+            font-size: 1.5rem;
+        }
+
+        &__scenario,
+        &__question {
+            font-size: 1.05rem;
+        }
+    }
+}
+
+// Desktop
+@media (min-width: 1024px) {
+    .card {
+        max-width: 620px;
+    }
+}
